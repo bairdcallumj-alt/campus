@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safety Hub · MI Papakāinga</title>
+  <style>
+    :root {
+      --maroon-deep: #2a050b;
+      --maroon: #6f1722;
+      --maroon-bright: #9d2532;
+      --black: #080808;
+      --charcoal: #171717;
+      --silver: #d8d8d8;
+      --silver-soft: #f1f1ef;
+      --paper: #fbf8f2;
+      --ink: #211d1d;
+      --muted: #756d6d;
+      --gold: #d7aa45;
+      --radius: 28px;
+      --shadow: 0 22px 60px rgba(0,0,0,0.26);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(111,23,34,0.16), transparent 34%),
+        linear-gradient(135deg, #fbf8f2 0%, #eee8df 48%, #d5d2cd 100%);
+      font-family: Georgia, "Times New Roman", serif;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.12;
+      background-image:
+        repeating-linear-gradient(135deg,
+          transparent 0 22px,
+          rgba(111,23,34,0.55) 22px 25px,
+          transparent 25px 44px),
+        radial-gradient(circle at 15px 15px, rgba(42,5,11,0.7) 0 3px, transparent 4px);
+      background-size: 180px 180px, 60px 60px;
+      mask-image: linear-gradient(to bottom, black, transparent 74%);
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px clamp(18px, 4vw, 54px);
+      color: white;
+      font-family: Arial, sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.72), rgba(0,0,0,0));
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+    }
+
+    .brand-mark::before {
+      content: "";
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.7);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(215,170,69,0.86) 0 4px, transparent 5px),
+        conic-gradient(from 45deg, rgba(255,255,255,0.18), rgba(255,255,255,0), rgba(255,255,255,0.18));
+    }
+
+    .toplinks { display: flex; gap: 24px; }
+    .toplinks a { color: rgba(255,255,255,0.86); text-decoration: none; }
+    .toplinks a:hover, .toplinks a.active { color: white; }
+
+    header {
+      min-height: 82vh;
+      display: grid;
+      place-items: center;
+      padding: 90px 22px 70px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,0.86), rgba(42,5,11,0.62), rgba(0,0,0,0.30)),
+        url("images/hero-safety.jpg");
+      background-size: cover;
+      background-position: center;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 78% 22%, rgba(215,170,69,0.22), transparent 30%),
+        radial-gradient(circle at 18% 70%, rgba(157,37,50,0.38), transparent 34%),
+        linear-gradient(125deg, rgba(0,0,0,0.66), rgba(42,5,11,0.42));
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      width: 140%;
+      height: 170px;
+      bottom: -86px;
+      left: -20%;
+      background: var(--paper);
+      transform: rotate(-3deg);
+      z-index: 1;
+    }
+
+    .hero {
+      position: relative;
+      z-index: 2;
+      width: min(1120px, 100%);
+      color: white;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 9px 18px;
+      border: 1px solid rgba(255,255,255,0.42);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.10);
+      backdrop-filter: blur(10px);
+      font-family: Arial, sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: clamp(4rem, 10vw, 8.5rem);
+      line-height: 0.86;
+      margin: 0;
+      letter-spacing: -0.055em;
+      text-shadow: 0 12px 32px rgba(0,0,0,0.52);
+    }
+
+    .subtitle {
+      font-family: Arial, sans-serif;
+      font-size: clamp(1rem, 2vw, 1.35rem);
+      max-width: 890px;
+      margin: 30px auto 0;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.92);
+    }
+
+    main {
+      position: relative;
+      z-index: 3;
+      background: var(--paper);
+      padding: 46px 22px 90px;
+      overflow: hidden;
+    }
+
+    .section { width: min(1140px, 100%); margin: 0 auto 54px; }
+
+    .statement-card {
+      margin-top: -92px;
+      background: rgba(255,255,255,0.78);
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(30px, 5vw, 62px);
+      border: 1px solid rgba(42,5,11,0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .statement-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.08;
+      background-image: repeating-linear-gradient(45deg, transparent 0 18px, var(--maroon) 18px 20px, transparent 20px 38px);
+      pointer-events: none;
+    }
+
+    .statement-card blockquote {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      font-size: clamp(1.7rem, 4vw, 3.35rem);
+      line-height: 1.12;
+      color: var(--maroon-deep);
+      letter-spacing: -0.035em;
+    }
+
+    .statement-card p {
+      position: relative;
+      z-index: 2;
+      margin: 22px 0 0;
+      max-width: 820px;
+      font-family: Arial, sans-serif;
+      font-size: 1.04rem;
+      line-height: 1.75;
+      color: #5e5757;
+    }
+
+    .section-heading { margin-bottom: 24px; }
+    h2 {
+      font-size: clamp(2.2rem, 4vw, 4rem);
+      line-height: 0.95;
+      margin: 0 0 16px;
+      color: var(--maroon-deep);
+      letter-spacing: -0.035em;
+    }
+
+    .section-heading p {
+      font-family: Arial, sans-serif;
+      color: #5e5757;
+      font-size: 1.03rem;
+      line-height: 1.75;
+      max-width: 790px;
+      margin: 0;
+    }
+
+    .accordion {
+      display: grid;
+      gap: 18px;
+    }
+
+    details {
+      border-radius: 28px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.78);
+      border: 1px solid rgba(42,5,11,0.12);
+      box-shadow: 0 16px 42px rgba(0,0,0,0.12);
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 26px 30px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 18px;
+      align-items: center;
+      background:
+        radial-gradient(circle at 92% 12%, rgba(215,170,69,0.24), transparent 28%),
+        linear-gradient(135deg, rgba(42,5,11,0.98), rgba(111,23,34,0.90));
+      color: white;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    .section-number {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,0.45);
+      font-family: Arial, sans-serif;
+      font-weight: 900;
+      color: rgba(255,255,255,0.92);
+    }
+
+    summary h3 {
+      margin: 0;
+      font-size: clamp(1.45rem, 3vw, 2.15rem);
+      line-height: 1;
+      letter-spacing: -0.025em;
+    }
+
+    .toggle-symbol {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,0.13);
+      font-family: Arial, sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      transition: transform 0.2s ease;
+    }
+
+    details[open] .toggle-symbol { transform: rotate(45deg); }
+
+    .panel-content {
+      padding: clamp(24px, 4vw, 38px);
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .panel-description {
+      font-family: Arial, sans-serif;
+      color: #4f4748;
+      font-size: 1.02rem;
+      line-height: 1.75;
+    }
+
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .download-card {
+      display: flex;
+      min-height: 112px;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      padding: 18px;
+      border-radius: 20px;
+      background:
+        linear-gradient(135deg, rgba(42,5,11,0.92), rgba(111,23,34,0.84));
+      color: white;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.14);
+      border: 1px solid rgba(255,255,255,0.16);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .download-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(0,0,0,0.22);
+    }
+
+    .download-card strong {
+      font-size: 1.04rem;
+      line-height: 1.1;
+    }
+
+    .download-card span {
+      font-family: Arial, sans-serif;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.72);
+      margin-top: 14px;
+    }
+
+    .note {
+      border-radius: 24px;
+      padding: 24px;
+      background: linear-gradient(135deg, rgba(9,9,9,0.94), rgba(42,5,11,0.92));
+      color: rgba(255,255,255,0.84);
+      font-family: Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    .note code {
+      background: rgba(255,255,255,0.12);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    footer {
+      background: var(--black);
+      color: rgba(255,255,255,0.76);
+      padding: 32px 22px;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 900px) {
+      .toplinks { display: none; }
+      .statement-card { margin-top: -62px; }
+      .panel-content { grid-template-columns: 1fr; }
+      .download-grid { grid-template-columns: 1fr; }
+      summary { grid-template-columns: auto 1fr; }
+      .toggle-symbol { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Main navigation">
+    <div class="brand-mark">MI Papakāinga</div>
+    <div class="toplinks">
+      <a href="index.html">Home</a>
+      <a href="staff.html">Staff</a>
+      <a class="active" href="safety.html">Safety</a>
+      <a href="heritage.html">Story</a>
+      <a href="logistics.html">Maps</a>
+      <a href="curriculum.html">Learning</a>
+    </div>
+  </nav>
+
+  <header>
+    <section class="hero">
+      <div class="eyebrow">Manurewa Intermediate Rural Campus</div>
+      <h1>Safety Hub</h1>
+      <p class="subtitle">Clear systems, shared expectations, and practical tools for keeping learning active, purposeful, and safe at MI Papakāinga.</p>
+    </section>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="statement-card">
+        <blockquote>“Our job is not to keep students away from risk. It is to help them become people who can recognize, assess, and manage risk wisely.”</blockquote>
+        <p>This hub is designed as the central place for safety information, emergency planning, student wellbeing processes, and active risk-benefit thinking.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <h2>Safety systems</h2>
+        <p>Open each section to see the purpose, key information, and document links. Replace the linked files in the documents folder when your final versions are ready.</p>
+      </div>
+
+      <div class="accordion">
+        <details open>
+          <summary>
+            <span class="section-number">01</span>
+            <h3>Documentation</h3>
+            <span class="toggle-symbol">+</span>
+          </summary>
+          <div class="panel-content">
+            <div class="panel-description">
+              <p>Core safety documents keep the rural campus organised, consistent, and ready for daily use. This section holds the forms, policies, procedures, and checklists that staff need before, during, and after visits.</p>
+            </div>
+            <div class="download-grid">
+              <a class="download-card" href="documents/rams-form.pdf" download><strong>RAMS Form</strong><span>Download PDF</span></a>
+              <a class="download-card" href="documents/safety-policy.pdf" download><strong>Safety Policy</strong><span>Download PDF</span></a>
+              <a class="download-card" href="documents/site-induction.pdf" download><strong>Site Induction</strong><span>Download PDF</span></a>
+              <a class="download-card" href="documents/daily-checklist.pdf" download><strong>Daily Checklist</strong><span>Download PDF</span></a>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="section-number">02</span>
+            <h3>Emergency Contacts</h3>
+            <span class="toggle-symbol">+</span>
+          </summary>
+          <div class="panel-content">
+            <div class="panel-description">
+              <p>Emergency contacts need to be easy to find and quick to use. This section holds key phone numbers, escalation pathways, medical contacts, transport information, and site-specific response instructions.</p>
+            </div>
+            <div class="download-grid">
+              <a class="download-card" href="documents/emergency-contacts.pdf" download><strong>Emergency Contacts</strong><span>Download PDF</span></a>
+              <a class="download-card" href="documents/emergency-response-plan.pdf" download><strong>Response Plan</strong><span>Download PDF</span></a>
+              <a class="download-card" href="documents/medical-information.pdf" download><strong>Medical Information</strong><span>Download PDF</span></a>
+              <a class="download-card" href="documents/evacuation-map.pdf" download><strong>Evacuation Map</strong><span>Download PDF</span></a>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="section-number">03</span>
+            <h3>Student Well-being</h3>
+            <span class="toggle-symbol">+</span>
+          </summary>
+          <div class="panel-content">
+            <div class="panel-description">
+              <p>Student wellbeing includes emotional safety, physical readiness, confidence, belonging, supervision, and support. This section helps staff plan for students who may need adjustments, reassurance, or extra care.</p>
+            </div>
+            <div class="download-grid">
+              <a class="download-card" href="documents/wellbeing-overview.pdf" download><strong>Wellbeing Overview</strong><span>Download PDF</span></a>
+              <a class="download-card" href="documents/student-support-plan.pdf" download><strong>Support Plan</strong><span>Download PDF</span></a>
+              <a class="download-card" href="documents/behaviour-expectations.pdf" download><strong>Behaviour Expectations</strong><span>Download PDF</span></a>
+              <a class="download-card" href="documents/parent-information.pdf" download><strong>Parent Information</strong><span>Download PDF</span></a>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="section-number">04</span>
+            <h3>Active Risk Benefit Analysis</h3>
+            <span class="toggle-symbol">+</span>
+          </summary>
+          <div class="panel-content">
+            <div class="panel-description">
+              <p>Risk-benefit analysis helps staff make thoughtful decisions in real time. The goal is not to remove every challenge, but to weigh the learning value against the hazards and manage the activity wisely.</p>
+            </div>
+            <div class="download-grid">
+              <a class="download-card" href="documents/risk-benefit-template.pdf" download><strong>Risk-Benefit Template</strong><span>Download PDF</span></a>
+              <a class="download-card" href="documents/activity-risk-examples.pdf" download><strong>Activity Examples</strong><span>Download PDF</span></a>
+              <a class="download-card" href="documents/tool-use-guidelines.pdf" download><strong>Tool Use Guidelines</strong><span>Download PDF</span></a>
+              <a class="download-card" href="documents/animal-care-guidelines.pdf" download><strong>Animal Care Guidelines</strong><span>Download PDF</span></a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="note">
+        <strong>File naming:</strong> Put downloadable files in a folder called <code>documents</code>. For example: <code>documents/rams-form.pdf</code>. Put the hero image in <code>images/hero-safety.jpg</code>.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    MI Papakāinga · Safety Hub · Manurewa Intermediate Rural Campus
+  </footer>
+</body>
+</html>
